@@ -21,7 +21,7 @@ for /f "tokens=1,2 delims=;" %%i in (%input%) do (
 
 mkdir "%dest%"
 
-%winrar% x -y -ibck "%file%" "%dest%" 
+%winrar% x -y -ibck -mes "%file%" "%dest%" 
 
 cd /d "%dest%"
 
@@ -31,7 +31,7 @@ set "archives_exist=false"
 
 for /r %%i in (*.zip *.rar) do (
 	set "archives_exist=true"
-    %winrar% x -y -ibck "%%i" "%dest%%%~ni\"	
+    %winrar% x -y -ibck -mes "%%i" "%dest%%%~ni\"	
 	del /q "%%i"
 )
 
