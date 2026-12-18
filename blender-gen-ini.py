@@ -1,5 +1,5 @@
 # Blender INI Generator
-# 1.0.0
+# 1.1.0
 # Vasyl Lukianenko 
 # 3DGROUND
 # https://3dground.net
@@ -73,12 +73,14 @@ for obj in scene.objects:
         total_vertices += len(mesh.vertices)
 
         for material in obj.data.materials:
-            if material and material.use_nodes:
+            # material.use_nodes is deprecated in Blender 5.x: check node_tree
+            if material and material.node_tree:
                 for node in material.node_tree.nodes:
                     if node.type == 'TEX_IMAGE' and node.image:
                         texture_name = os.path.basename(node.image.filepath)
                         clean_texture_name = re.sub(suffix_pattern, '', texture_name)
-                        unique_textures.add(clean_texture_name)
+                        if clean_texture_name:
+                            unique_textures.add(clean_texture_name)
 
 
 scene_dimensions = get_scene_dimensions()
